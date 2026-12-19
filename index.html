@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06060a">
+<title>لافا — مساعد ذكاء اصطناعي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306060a'/%3E%3Cpath d='M32 12c4 9 11 16 20 20-9 4-16 11-20 20-4-9-11-16-20-20 9-4 16-11 20-20z' fill='%23ff6a00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="lava-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="26" height="26"><path d="M32 6c4.6 10.6 12.8 18.8 23.4 23.4C44.8 34 36.6 42.2 32 52.8 27.4 42.2 19.2 34 8.6 29.4 19.2 24.8 27.4 16.6 32 6z" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb03a"/><stop offset="0.55" stop-color="#ff6a00"/><stop offset="1" stop-color="#d4af37"/></linearGradient></defs></svg>
+    </span>
+    <span class="brand-name">لافا</span>
+  </div>
+  <div class="topbar-actions">
+    <button id="btnNewChat" class="icon-btn" type="button" title="محادثة جديدة" aria-label="محادثة جديدة">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen is-active" aria-labelledby="homeGreeting">
+    <div class="hero">
+      <p class="hero-hello" id="homeGreeting">أهلاً</p>
+      <h1 class="hero-title">إيه اللي محتاجه النهارده؟</h1>
+      <p class="hero-sub">اختار أداة وابدأ، أو اكتب سؤالك في المحادثة الذكية.</p>
+    </div>
+
+    <h2 class="section-title">الأدوات</h2>
+    <div class="tools-grid" id="toolsGrid"></div>
+
+    <h2 class="section-title">آخر المحادثات</h2>
+    <div id="homeRecent" class="list"></div>
+  </section>
+
+  <!-- ============ CHAT ============ -->
+  <section id="screen-chat" class="screen" aria-labelledby="chatTitle">
+    <div class="chat-head">
+      <button id="btnBackFromChat" class="icon-btn ghost" type="button" aria-label="رجوع">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="chat-head-text">
+        <p class="chat-title" id="chatTitle">محادثة ذكية</p>
+        <p class="chat-sub" id="chatSub">جاهز</p>
+      </div>
+    </div>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+    <div id="attachBar" class="attach-bar" hidden></div>
+
+    <div id="chatError" class="chat-error" role="alert" hidden></div>
+
+    <form id="composer" class="composer" autocomplete="off">
+      <button id="btnAttach" class="icon-btn" type="button" title="مرفق" aria-label="إضافة مرفق">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <textarea id="chatInput" rows="1" placeholder="اكتب رسالتك…" aria-label="رسالة"></textarea>
+      <button id="btnSend" class="send-btn" type="submit" aria-label="إرسال">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12l16-8-6 8 6 8-16-8z" fill="currentColor"/></svg>
+      </button>
+      <button id="btnStop" class="send-btn stop" type="button" aria-label="إيقاف" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+      </button>
+    </form>
+    <input type="file" id="fileInput" multiple hidden accept="image/*,application/pdf,text/plain,.docx">
+  </section>
+
+  <!-- ============ FAVORITES ============ -->
+  <section id="screen-favs" class="screen" aria-labelledby="favTitle">
+    <h1 class="screen-title" id="favTitle">المفضلة</h1>
+    <p class="screen-sub">الردود اللي حفظتها للرجوع ليها.</p>
+    <div id="favList" class="list"></div>
+  </section>
+
+  <!-- ============ LIBRARY ============ -->
+  <section id="screen-library" class="screen" aria-labelledby="libTitle">
+    <h1 class="screen-title" id="libTitle">المكتبة</h1>
+    <input id="libSearch" class="search-input" type="search" placeholder="ابحث في محادثاتك…" aria-label="بحث">
+    <div id="libList" class="list"></div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section id="screen-stats" class="screen" aria-labelledby="statsTitle">
+    <h1 class="screen-title" id="statsTitle">الإحصائيات</h1>
+    <div class="stats-grid" id="statsGrid"></div>
+    <h2 class="section-title">الأدوات الأكثر استخداماً</h2>
+    <div id="statsTools" class="list"></div>
+    <h2 class="section-title">الذاكرة</h2>
+    <p class="screen-sub">حقائق لافا حفظها عنك من محادثاتك.</p>
+    <div id="memoryList" class="list"></div>
+    <button id="btnClearMemory" class="btn danger-ghost" type="button">امسح الذاكرة</button>
+  </section>
+
+  <!-- ============ KNOWLEDGE ============ -->
+  <section id="screen-kb" class="screen" aria-labelledby="kbTitle">
+    <h1 class="screen-title" id="kbTitle">قاعدة المعرفة</h1>
+    <p class="screen-sub">ارفع PDF أو DOCX أو TXT، ولافا يبحث فيه قبل ما يرد ويذكر اسم الملف كمصدر.</p>
+    <button id="btnKbUpload" class="btn" type="button">ارفع ملف</button>
+    <div id="kbList" class="list"></div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="screen-settings" class="screen" aria-labelledby="setTitle">
+    <h1 class="screen-title" id="setTitle">الإعدادات</h1>
+
+    <label class="field">
+      <span class="field-label">اسمك</span>
+      <input id="setName" class="text-input" type="text" placeholder="اكتب اسمك">
+    </label>
+
+    <label class="field">
+      <span class="field-label">مفتاح Gemini</span>
+      <input id="setKey" class="text-input" type="password" placeholder="AIza…" dir="ltr">
+      <span class="field-hint">بيتخزن على جهازك بس، ومش بيتبعت لأي مكان غير Google Gemini.</span>
+    </label>
+
+    <div class="row-btns">
+      <button id="btnSaveSettings" class="btn" type="button">حفظ</button>
+      <button id="btnTestKey" class="btn ghost" type="button">اختبار المفتاح</button>
+    </div>
+    <p id="keyStatus" class="status-line" hidden></p>
+
+    <label class="switch-row">
+      <span>البحث في الويب (مصادر حقيقية)</span>
+      <input id="setSearch" type="checkbox" checked>
+    </label>
+
+    <button id="btnKbLink" class="btn ghost" type="button">قاعدة المعرفة</button>
+    <button id="btnClearData" class="btn danger" type="button">مسح كل البيانات</button>
+    <p class="fine">لافا v1.0 — الموديل: gemini-2.5-flash</p>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="التنقل">
+  <button class="tab is-active" data-screen="home" type="button"><span class="tab-ico">◈</span><span>الرئيسية</span></button>
+  <button class="tab" data-screen="chat" type="button"><span class="tab-ico">✎</span><span>المحادثة</span></button>
+  <button class="tab" data-screen="favs" type="button"><span class="tab-ico">★</span><span>المفضلة</span></button>
+  <button class="tab" data-screen="library" type="button"><span class="tab-ico">▤</span><span>المكتبة</span></button>
+  <button class="tab" data-screen="stats" type="button"><span class="tab-ico">◔</span><span>إحصائيات</span></button>
+  <button class="tab" data-screen="settings" type="button"><span class="tab-ico">⚙</span><span>الإعدادات</span></button>
+</nav>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
